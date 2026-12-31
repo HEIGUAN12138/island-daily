@@ -3,17 +3,21 @@
    沉浸式场景 / 木质挂牌 HUD / 徽章导航 / 委托板 / 地图桌 / 试衣镜 / 小屋 / 手册
    ================================================================== */
 :root {
-  --ink: #3a2a20;
-  --ink-soft: #6b543f;
-  --paper: #fff6e0;
-  --wood: #b9824b;
-  --wood-d: #6e4524;
-  --wood-dd: #4a2c12;
-  --wood-l: #d9a468;
-  --gold: #f2c24f;
-  --gold-d: #b8802a;
-  --pine: #4f7a5a;
-  --red: #c9543f;
+  --ink: #2c3e35;
+  --ink-soft: #5a7a68;
+  --paper: #fffdf5;
+  --wood: #8cbfa5;
+  --wood-d: #5a9a7a;
+  --wood-dd: #3d7058;
+  --wood-l: #b8d9c8;
+  --gold: #f7d560;
+  --gold-d: #c9a430;
+  --pine: #6ba368;
+  --red: #e07b6a;
+  --sky: #a8d8ea;
+  --sky-top: #7ec8e3;
+  --grass: #8db580;
+  --sunlight: #fff8e1;
   --title: 'KaiTi', 'STKaiti', '楷体', 'Microsoft YaHei', serif;
   --body: 'DengXian', 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
@@ -21,7 +25,7 @@
 * { box-sizing: border-box; }
 html, body {
   margin: 0; height: 100%; overflow: hidden;
-  background: #1a120b;
+  background: #5a9fc0;
   font-family: var(--body);
   color: var(--ink);
   -webkit-user-select: none; user-select: none;
@@ -32,7 +36,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 #app {
   position: fixed; inset: 0;
   background:
-    radial-gradient(circle at 50% 30%, #3b2a1a 0%, #150e08 78%);
+    radial-gradient(circle at 50% 30%, #a8d8ea 0%, #5a9fc0 60%, #3d7ea8 100%);
 }
 
 #stage {
@@ -41,7 +45,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   transform-origin: center center;
   transform: translate(-50%, -50%);
   overflow: hidden;
-  background: #cfe0da;
+  background: linear-gradient(180deg, #a8d8ea 0%, #c8e8d8 48%, #8db580 100%);
 }
 
 /* ------------------------------------------------------------------ *
@@ -145,35 +149,35 @@ input, textarea { -webkit-user-select: text; user-select: text; }
  * ------------------------------------------------------------------ */
 #fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .cloud {
-  position: absolute; width: 170px; height: 46px; border-radius: 60px;
-  background: rgba(255, 252, 244, .66); filter: blur(1px);
+  position: absolute; width: 200px; height: 56px; border-radius: 60px;
+  background: rgba(255, 255, 255, .82); filter: blur(2px);
   animation: drift linear infinite;
 }
 .cloud::before, .cloud::after {
   content: ''; position: absolute; border-radius: 50%; background: inherit;
 }
-.cloud::before { width: 70px; height: 70px; left: 28px; top: -32px; }
-.cloud::after { width: 52px; height: 52px; left: 86px; top: -20px; }
-.cloud.c1 { top: 6%; left: 0; animation-duration: 96s; animation-delay: -20s; opacity: .55; }
-.cloud.c2 { top: 20%; left: 0; transform: scale(1.35); animation-duration: 140s; animation-delay: -70s; opacity: .4; }
-.cloud.c3 { top: 3%; left: 0; transform: scale(.8); animation-duration: 78s; animation-delay: -50s; opacity: .5; }
+.cloud::before { width: 90px; height: 90px; left: 28px; top: -40px; }
+.cloud::after { width: 66px; height: 66px; left: 90px; top: -28px; }
+.cloud.c1 { top: 4%; left: 0; animation-duration: 110s; animation-delay: -20s; opacity: .7; }
+.cloud.c2 { top: 16%; left: 0; transform: scale(1.4); animation-duration: 150s; animation-delay: -70s; opacity: .55; }
+.cloud.c3 { top: 2%; left: 0; transform: scale(.9); animation-duration: 90s; animation-delay: -50s; opacity: .6; }
 @keyframes drift { from { margin-left: -300px; } to { margin-left: 1900px; } }
 
 .fx-tint { position: absolute; inset: 0; transition: background .8s ease; }
-#stage[data-phase="dawn"] .fx-tint { background: linear-gradient(180deg, rgba(255, 190, 140, .20), rgba(255, 220, 190, .04)); }
-#stage[data-phase="day"] .fx-tint { background: linear-gradient(180deg, rgba(255, 236, 180, .10), rgba(255, 236, 180, 0) 40%); }
-#stage[data-phase="dusk"] .fx-tint { background: linear-gradient(180deg, rgba(255, 140, 90, .20), rgba(120, 80, 140, .10)); }
-#stage[data-phase="night"] .fx-tint { background: linear-gradient(180deg, rgba(30, 40, 90, .30), rgba(20, 30, 70, .22)); }
+#stage[data-phase="dawn"] .fx-tint { background: linear-gradient(180deg, rgba(255, 200, 150, .18), rgba(255, 230, 200, .04)); }
+#stage[data-phase="day"] .fx-tint { background: linear-gradient(180deg, rgba(255, 248, 200, .10), rgba(255, 248, 200, 0) 40%); }
+#stage[data-phase="dusk"] .fx-tint { background: linear-gradient(180deg, rgba(255, 150, 100, .18), rgba(140, 100, 160, .08)); }
+#stage[data-phase="night"] .fx-tint { background: linear-gradient(180deg, rgba(30, 40, 90, .22), rgba(20, 30, 70, .15)); }
 .fx-vignette {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 52%, rgba(25, 15, 5, .30) 100%);
+  background: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0) 55%, rgba(30, 50, 40, .18) 100%);
 }
 .fireflies { position: absolute; inset: 0; display: none; }
 #stage[data-phase="night"] .fireflies { display: block; }
 .fireflies i {
-  position: absolute; width: 8px; height: 8px; border-radius: 50%;
-  background: radial-gradient(circle, #fff6a8 0%, rgba(255, 230, 120, .75) 45%, rgba(255, 230, 120, 0) 70%);
-  box-shadow: 0 0 12px 4px rgba(255, 230, 120, .55);
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle, #e8f8c0 0%, rgba(210, 240, 150, .75) 45%, rgba(210, 240, 150, 0) 70%);
+  box-shadow: 0 0 14px 6px rgba(210, 240, 150, .6);
   animation: fly 9s ease-in-out infinite;
 }
 .fireflies i:nth-child(1) { left: 18%; top: 52%; animation-delay: -1s; }
